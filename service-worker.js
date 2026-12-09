@@ -1,7 +1,7 @@
 /* Service worker thay thế cho bản cũ tại github.io/tinh_luong_QD.
    Ứng dụng đã chuyển sang https://tro-ly-quan-nhan.web.app/
    Mọi lần mở ứng dụng đã cài sẽ hiện trang thông báo có nút mở link mới. */
-const CACHE_NAME = 'tinh-luong-qd-thong-bao-v1';
+const CACHE_NAME = 'tinh-luong-qd-thong-bao-v2';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', function (event) {
@@ -19,15 +19,15 @@ self.addEventListener('activate', function (event) {
       return Promise.all(keys.filter(function (k) { return k !== CACHE_NAME; }).map(function (k) { return caches.delete(k); }));
     }).then(function () {
       return self.clients.claim();
-    }).then(function () {
-      return self.clients.matchAll({ type: 'window' });
-    }).then(function (clients) {
-      /* Đang mở bản cũ -> tải lại để hiện thông báo ngay. */
-      return Promise.all(clients.map(function (client) {
-        return client.navigate(client.url).catch(function () {});
-      }));
     })
   );
+  /* Đang mở bản cũ -> tải lại để hiện thông báo ngay. KHÔNG đặt trong waitUntil:
+     lượt tải lại phải chờ service worker kích hoạt xong, chờ lẫn nhau sẽ treo trang. */
+  self.clients.matchAll({ type: 'window' }).then(function (clients) {
+    clients.forEach(function (client) {
+      client.navigate(client.url).catch(function () {});
+    });
+  });
 });
 
 self.addEventListener('fetch', function (event) {
