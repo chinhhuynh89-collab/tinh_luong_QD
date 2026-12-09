@@ -1,0 +1,26 @@
+{
+  "name": "Trợ Lý Quân Nhân",
+  "short_name": "Trợ Lý QN",
+  "description": "Ứng dụng hỗ trợ quân nhân: tính lương Sĩ quan/QNCN/CCQP/Hạ sĩ quan, lương hưu dự kiến, tra cứu, tiện ích",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#20281A",
+  "theme_color": "#33402A",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
